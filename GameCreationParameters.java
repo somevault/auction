@@ -1,0 +1,2 @@
+// Clumps variables that are specific to a game, do not change during the game, and are useful for a strategy to know
+public record GameCreationParameters(int numOfObjectives, int numOfParties, Rng resourceRng, boolean winnerTakeAll) {}
