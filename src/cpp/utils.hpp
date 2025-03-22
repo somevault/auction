@@ -1,11 +1,11 @@
 #pragma once
 // #include "utils.cpp"
 
-#include <iostream>
-#include <unordered_set>
+
+#include <string>
 #include <vector>
 
 // Used to query console parameters
-bool isEqual(char* a, const char* b);
+bool isEqual(char const* a, char const* b);
 const std::string getConsoleParameter(std::string key);
-void initializeParameters(const std::vector<std::vector<std::string>> validParameters, int argc, char** argv);
+void initializeParameters(const std::vector<std::vector<std::string>> validParameters, const int argc, const char* const* argv);

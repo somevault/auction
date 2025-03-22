@@ -1,3 +1,5 @@
 .vscode/*
+.cache/*
+build/*
 src/cpp/build/*
 src/cpp/cmake/*

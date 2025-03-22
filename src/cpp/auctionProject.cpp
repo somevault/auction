@@ -1,5 +1,4 @@
 #include <iostream>
-#include <unordered_map>
 
 #include "utils.hpp"
 #include "world.hpp"
@@ -7,10 +6,10 @@
 // Main class - user input etc
 // Behaviour: Parameters specified via the console will overwrite parameters in the config file.
 // If a parameter isn't defined in either the file or the console, the program will interactively ask for input.
-int main(int argc, char** argv) {
+int main(const int argc, const char *const *const argv) {
 	const std::string USAGE_STRING = "Usage:\n[-h | --help] [-d | --days days]";
 
-	char** cur = argv;
+	const char *const *cur = argv;
 	for(int i {0}; i < argc; i++) {
 		std::cout << cur << std::endl;
 		std::cout << *cur << std::endl;
