@@ -1,4 +1,5 @@
 #pragma once
-#include "world.cpp"
 
-struct World;
+struct World {
+	double stability;
+};

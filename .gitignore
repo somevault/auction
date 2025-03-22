@@ -1,2 +1,3 @@
 .vscode/*
 src/cpp/build/*
+src/cpp/cmake/*

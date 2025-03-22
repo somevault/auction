@@ -24,7 +24,7 @@ int main(int argc, char** argv) {
 	World world {0.5};
 	std::cout << world.stability << std::endl;
 
-	const std::unordered_set<const std::vector<const std::string>> PARAMS {{"-s", "--stability"}, {"-o", "--options"}};
+	const std::vector<std::vector<std::string>> PARAMS {{"-s", "--stability"}, {"-o", "--options"}};
 	initializeParameters(PARAMS, argc, argv);
 
 	return 0;
