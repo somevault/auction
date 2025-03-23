@@ -1,14 +1,41 @@
-// User reading the class must know whether the argument has an associated value or is simply a flag (such as "-h")
-// If value is nullptr: No value present
-// If not nullptr: If argument is a flag, it means it is present. Else, points towards the string of the argument
-class ConsoleArgument {
-    char const *const *value {nullptr}; // Normal pointer to const pointer to const chars
+#include "consoleParsing.hpp"
 
-    constexpr bool isPresent() {return value != nullptr;}
-    char const * get() {return *value;}
-    char const *const * set(char* str) {
-        value = &str;
-        return value;
-    }
-    void setPresent() {value = 0;}
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+
+using namespace std;
+
+using Byte = unsigned char;
+
+static unordered_map<string, Byte> const PARAMETERS {
+    {"-s", 0}, {"--stability", 0},
+    {"--path", 1}, {"--file-path", 1}, {"-f", 1}, {"--file", 1}, {"-p", 1}, {"-c", 1}, {"--config", 1}, {"--config-file", 1}
 };
+static unordered_map<string, Byte> const FLAGS {
+    {"-h", 0}, {"--help", 0}, {"-u", 0}, {"--usage", 0}
+};
+
+static unordered_map<Byte, char const *> parametersGiven;
+static unordered_set<Byte> flagsGiven;
+
+void initializeParameters(int const argc, char const *const * const argv) {
+	bool isParam {false};
+	Byte currentParam;
+	for(int i {1}; i < argc; i++) {
+		if(isParam) {
+			parametersGiven.insert({currentParam, argv[i]});
+			isParam = false;
+		}
+
+		if(PARAMETERS.contains(argv[i])) {
+			isParam = true;
+			currentParam = PARAMETERS.at(argv[i]);
+		} else if(FLAGS.contains(argv[i])) {
+			flagsGiven.insert(FLAGS.at(argv[i]));
+		}
+	}
+}
+
+bool isFlagSet(std::string const key) {return flagsGiven.contains(FLAGS.at(key));}
+string getParameter(std::string const key) {return parametersGiven.at(PARAMETERS.at(key));}
