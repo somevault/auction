@@ -89,7 +89,7 @@ public class AuctionProject {
 		int numOfDays = obj.nextInt(); obj.nextLine();
 		
 		obj.close();
-		world.runDays(numOfDays);
+		world.runDays_(numOfDays);
 	}
 
 	private static void addEntities(Collection<Entity> collection, Class<? extends Strategy> clazz, int amount, GameCreationParameters gcp) {

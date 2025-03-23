@@ -19,7 +19,7 @@ public class World {
 	ArrayList<Entity> currentEntities;
 	WorldStats worldStats;
 
-	public void runDays(int numOfDays) {
+	public void runDays_(int numOfDays) {
 		for(int day = 0; day < numOfDays; day++) {
 			for(int i = 0; i < numberOfEntities; i++) {
 				for(int j = i+1; j < numberOfEntities; j++) {
@@ -27,11 +27,11 @@ public class World {
 					parties.add(currentEntities.get(i));
 					parties.add(currentEntities.get(j));
 					Game game = new Game(gameCreator, parties, gameDebug);
-					worldStats.addGame(game.evaluate());
+					worldStats.addGame_(game.evaluate_());
 				}
 			}
 
-			this.sortEntities();
+			this.sortEntities_();
 			if(dailyDebug && (day == numOfDays -1)) { // Only final day
 				for(int i = 0; i < numberOfEntities; i++) {
 					Entity e = currentEntities.get(i);
@@ -42,29 +42,29 @@ public class World {
 				// worldStats.printAllStratsInfo();
 				// worldStats.printAllComparisons();
 			}
-			if(doEvolution) evolveEntities();
+			if(doEvolution) evolveEntities_();
 			for(Class<? extends Strategy> clazz : worldStats.getPlayedStrategies()) {
 				worldStats.printAmountDuplicatedAndKilled(clazz);
 			}
 			System.out.println();
             for (Entity currentEntity : currentEntities) currentEntity.victoryPoints = 0;
-			worldStats.newDay();
+			worldStats.newDay_();
 		}
 		System.out.println("Do you want to continue? Type a number of days.");
 		Scanner obj = new Scanner(System.in).useLocale(Locale.US);
 		int continueForDays = obj.nextInt();
 		obj.close();
-		runDays(continueForDays);
+		runDays_(continueForDays);
 	}
 
-	private void sortEntities() {
+	private void sortEntities_() {
 		Collections.sort(currentEntities, new EntityVictoryPointSorter());
 	}
 
-	private void evolveEntities() {
+	private void evolveEntities_() {
 		if (!doEvolution) return;
 		
-		this.sortEntities();
+		this.sortEntities_();
 		// Duplicate entities who did well and kill off those who didn't
 		int amountToDuplicate = (int) Math.floor(((1 - stability)/2) * numberOfEntities);
 		if(dailyDebug) {
@@ -72,8 +72,8 @@ public class World {
 		}
 		for(int i = 0; i < amountToDuplicate; i++) { // Weakest entity is at index 0
 			// ( Overwrite weak entities with strong ones )
-			worldStats.duplicatedAnother(currentEntities.get(numberOfEntities-i-1).strategy.getClass());
-			worldStats.killedAnother(currentEntities.get(i).strategy.getClass());
+			worldStats.duplicatedAnother_(currentEntities.get(numberOfEntities-i-1).strategy.getClass());
+			worldStats.killedAnother_(currentEntities.get(i).strategy.getClass());
 
 			currentEntities.set(i, currentEntities.get(numberOfEntities-i-1).reproduce());
 		}
@@ -88,7 +88,7 @@ public class World {
 				}
 				return;
 			}
-			((EvolvingStrategy)strategy).evolve(); // It's all only references anyway
+			((EvolvingStrategy)strategy).evolve_(); // It's all only references anyway
 		}
 	}
 

@@ -36,22 +36,17 @@ public class EvolvingStrategy_Simple extends EvolvingStrategy {
 	// If it does, it will increase or decrease by a uniformly distributed amount, capped at 0 on the lower end.
 	// There is no upper bound, but the array will be scaled.
 	@Override
-	public EvolvingStrategy_Simple evolve() {
-		// System.out.println("Evolving current values:"); // Why no work
-		// this.printInfo();
+	public EvolvingStrategy_Simple evolve_() {
 		for (int i = 0; i < investments.length; i++) {
 			if(rnd.nextDouble() > 0.5) {
-				// System.out.println("investments[" + i + "] (" + investments[i] + ") does not mutate.");
 				continue;
 			}
 			double num = investments[i] + (rnd.nextDouble(2) - 1) * VARIATION_DEGREE;
 			if(num < 0) num = 0;
-			// System.out.println("investments[" + i + "] mutates from " + investments[i] + " to " + num);
 			investments[i] = num;
 		}
 		investments = Utilities.scaleArray(investments, SCALE);
-		// this.printInfo();
-		return this;
+		return this; // This should in theory work without returning anything
     }
 
 	@Override

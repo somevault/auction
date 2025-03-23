@@ -18,7 +18,7 @@ public class Game {
 		this.debug = debug;
 	}
 
-	public GameStats evaluate() {
+	public GameStats evaluate_() {
 		double[][] partyObjective = new double[parties.size()][creationParams.numOfObjectives()];
 		for(int i = 0; i < parties.size(); i++) {
 			// Give resources to each party
@@ -30,7 +30,7 @@ public class Game {
 
 			// Let the party distribute those resources
 			partyObjective[i] = parties.get(i).strategy.distributeResources(partyResources);
-			partyObjective[i] = normalizeArray(partyObjective[i], partyResources);
+			partyObjective[i] = Utilities.scaleArray(partyObjective[i], partyResources);
 		}
 
 		if(debug){
@@ -92,7 +92,7 @@ public class Game {
 			currentWinnerIndexes.forEach((index) -> {
 				scores[index] += SCORE_PER_GAME / currentWinnerIndexes.size();
 			});
-			applyScore(scores);
+			applyScore_(scores);
 			return new GameStats(creationParams, parties, objectivesCaptured, scores);
 		} else {
 			System.out.println("Non-winner-take-all games aren't implemented!");
@@ -101,21 +101,9 @@ public class Game {
 		return null;
 	}
 	
-	private void applyScore(int[] scores) {
+	private void applyScore_(int[] scores) {
 		for(int i = 0; i < parties.size(); i++) {
 			parties.get(i).victoryPoints += scores[i];
 		}
-	}
-
-	private double[] normalizeArray(double[] in, double total) {
-		double sum = 0;
-		for(int i = 0; i < in.length; i++) {
-			sum += in[i];
-		}
-		double[] ret = new double[in.length];
-		for(int i = 0; i < in.length; i++) {
-			ret[i] = (in[i] / sum) * total;
-		}
-		return ret;
 	}
 }

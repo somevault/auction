@@ -10,4 +10,4 @@
 ...
 
 ## To Do
-- Make sure style guidelines are followed, specifically the side effect rule when applied methods such as `evolve()`, which should be `evolve_()`.
+- Make sure style guidelines are followed, specifically the side effect rule when applied to methods such as `evolve()`, which should be `evolve_()`.

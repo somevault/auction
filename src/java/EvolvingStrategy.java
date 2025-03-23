@@ -7,7 +7,7 @@ public abstract class EvolvingStrategy extends Strategy {
 		this.rnd = new Random();
 	};
 
-	public abstract EvolvingStrategy evolve();
+	public abstract EvolvingStrategy evolve_();
 
 	// reproduce() is not overridden. Each EvolvingStrategy is supposed to decide for itself what information it passes on to its children.
 }

@@ -11,7 +11,7 @@ public class WorldStats {
 	// Index 0 = Duplicated, 1 = Killed
 	private HashMap<Class<? extends Strategy>, int[]> dailyDuplicationsAndKills = new HashMap<>();
 
-	public void addGame(GameStats gameStats) {
+	public void addGame_(GameStats gameStats) {
 		for(Entity party : gameStats.parties) {
 			if(!relevantGamesPerStrategy.containsKey(party.strategy.getClass()))
 				relevantGamesPerStrategy.put(party.strategy.getClass(), new HashSet<>());
@@ -80,19 +80,19 @@ public class WorldStats {
 		System.out.println();
 	}
 
-	public void duplicatedAnother(Class<? extends Strategy> clazz) {
+	public void duplicatedAnother_(Class<? extends Strategy> clazz) {
 		if(!dailyDuplicationsAndKills.containsKey(clazz))
 			dailyDuplicationsAndKills.put(clazz, new int[]{1, 0});
 		else dailyDuplicationsAndKills.get(clazz)[0]++;
 	}
 
-	public void killedAnother(Class<? extends Strategy> clazz) {
+	public void killedAnother_(Class<? extends Strategy> clazz) {
 		if(!dailyDuplicationsAndKills.containsKey(clazz))
 			dailyDuplicationsAndKills.put(clazz, new int[]{0, 1});
 		else dailyDuplicationsAndKills.get(clazz)[1]++;
 	}
 
-	public void newDay() { // Might save all of these HashMaps in an Array with the day as the index, but at the moment, this is not necessary.
+	public void newDay_() { // Might save all of these HashMaps in an Array with the day as the index, but at the moment, this is not necessary.
 		relevantGamesPerStrategy = new HashMap<>();
 		dailyDuplicationsAndKills = new HashMap<>();
 	}
