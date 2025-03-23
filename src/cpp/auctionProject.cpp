@@ -4,8 +4,6 @@
 #include <unordered_set>
 
 #include "consoleParsing.hpp"
-#include "utils.hpp"
-#include "world.hpp"
 
 // Main class - user input etc
 // Behaviour: Parameters specified via the console will overwrite parameters in the config file.
@@ -15,8 +13,13 @@ int main(int const argc, char const *const *const argv) {
 	"\tParameters:\n\t\t[-s | --stability] The world's stability\n\t\t[-p | --path] Path to config file";
 
 	// Define all possible flags and parameters in consoleParsing.cpp
-	initializeParameters(argc, argv);
-	if(isFlagSet("-h")) std::cout << USAGE_STRING << std::endl;
+	argument_parser::initializeParameters(argc, argv);
+	if(argument_parser::isFlagSet("-h")) {
+		std::cout << USAGE_STRING << std::endl;
+		return 0;
+	}
+	std::string configFilePath {argument_parser::getParameter("-f")};
+	if(!configFilePath.empty()) argument_parser::fromFile(configFilePath);
 
 	return 0;
 }

@@ -7,7 +7,13 @@
     - Exceptions are:
         - Printing to and reading from the console.
 ### C++
-...
+- For now, auctionProject.cpp should be the only .cpp file in the project. All other functionality should be defined directly in the included headers.
+- Currently, snake_case is used for namespaces, PascalCase for classes/structs, camelCase for variables and functions, and UPPER_CASE for constants and macros.
+    - Consider using snake_case for files, variables and functions.
 
 ## To Do
-- Make sure style guidelines are followed, specifically the side effect rule when applied to methods such as `evolve()`, which should be `evolve_()`.
+- Decide: Should a similar style rule for side effects apply to the C++ source code (const functions?)?
+- C++ version needs to reach functional parity with Java version
+    - Next step: Finish argument_parser::fromFile()
+- Games with more than 2 parties (how would statistics be handled?)
+- Refactor C++ code (the console parser is run once, it doesn't need to be optimized, it needs to be readable)
