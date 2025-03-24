@@ -3,3 +3,5 @@
 build/*
 src/cpp/build/*
 src/cpp/cmake/*
+src/java/.idea/*
+src/java/out/*

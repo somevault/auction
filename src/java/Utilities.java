@@ -40,4 +40,12 @@ public class Utilities {
 		}
 		return ret;
 	}
+
+	static double[] lowerBoundArray(double[] ar, double lowerBound) { // Pure
+		double[] ret = new double[ar.length];
+		for(int i = 0; i < ret.length; i++) {
+			ret[i] = ar[i] < lowerBound ? lowerBound : ar[i];
+		}
+		return ret;
+	}
 }

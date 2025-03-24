@@ -12,8 +12,10 @@
     - Consider using snake_case for files, variables and functions.
 
 ## To Do
-- Decide: Should a similar style rule for side effects apply to the C++ source code (const functions?)?
-- C++ version needs to reach functional parity with Java version
-    - Next step: Finish argument_parser::fromFile()
-- Games with more than 2 parties (how would statistics be handled?)
-- Refactor C++ code (the console parser is run once, it doesn't need to be optimized, it needs to be readable)
+- Features:
+    - [C++] functional parity with Java version
+        - Next step: Finish argument_parser::fromFile()
+    - Games with more than 2 parties (how would statistics be handled?)
+- Style:
+    - [C++] refactor code (the console parser is run once, it doesn't need to be optimized, it needs to be readable)
+    - Decide: Should a similar style rule for side effects apply to the C++ source code (const functions?)?

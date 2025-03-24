@@ -29,7 +29,7 @@ public class Game {
 			}
 
 			// Let the party distribute those resources
-			partyObjective[i] = parties.get(i).strategy.distributeResources(partyResources);
+			partyObjective[i] = Utilities.lowerBoundArray(parties.get(i).strategy.distributeResources(partyResources),0);
 			partyObjective[i] = Utilities.scaleArray(partyObjective[i], partyResources);
 		}
 
