@@ -1,7 +1,6 @@
-#include <array>
 #include <iostream>
-#include <unordered_map>
-#include <unordered_set>
+#include <string>
+#include <vector>
 
 #include "consoleParsing.hpp"
 
@@ -13,13 +12,12 @@ int main(int const argc, char const *const *const argv) {
 	"\tParameters:\n\t\t[-s | --stability] The world's stability\n\t\t[-p | --path] Path to config file";
 
 	// Define all possible flags and parameters in consoleParsing.cpp
-	argument_parser::initializeParameters(argc, argv);
+	std::vector<std::string> args = charPointerArrayToStringVector(argc, argv);
+	argument_parser::initializeParameters(args);
 	if(argument_parser::isFlagSet("-h")) {
 		std::cout << USAGE_STRING << std::endl;
 		return 0;
 	}
-	std::string configFilePath {argument_parser::getParameter("-f")};
-	if(!configFilePath.empty()) argument_parser::fromFile(configFilePath);
 
 	return 0;
 }

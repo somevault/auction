@@ -1,6 +1,7 @@
 #pragma once
 
 #include <fstream>
+#include <iostream>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -18,28 +19,31 @@ namespace argument_parser {
 	    {"-h", 0}, {"--help", 0}, {"-u", 0}, {"--usage", 0}
 	};
 
-	static std::unordered_map<Byte, char const *> parametersGiven; // Could probably make this an array
+	static std::unordered_map<Byte, std::string> parametersGiven; // Could probably make this an array
 	static std::unordered_set<Byte> flagsGiven;
 
-	static void handleNextArg(char const *const arg) {
+	bool isFlagSet(std::string const key) {return flagsGiven.contains(FLAGS.at(key));}
+
+	// Returns the value associated with the console parameter, or an empty string if absent
+	std::string getParameter(std::string const key) {
+		Byte b {PARAMETERS.at(key)};
+		if(parametersGiven.contains(b)) return parametersGiven.at(b);
+		return std::string();
+	}
+
+	static void handleNextArg(std::string arg) {
 		static bool isParam {false};
 		static Byte currentParam;
 		if(isParam) {
-			parametersGiven[currentParam] = arg; // Insert or overwrite
+			parametersGiven.emplace(currentParam, arg); // Insert if empty (won't overwrite)
 			isParam = false;
-		}
-
-		if(PARAMETERS.contains(arg)) {
+		} else if(PARAMETERS.contains(arg)) {
 			isParam = true;
 			currentParam = PARAMETERS.at(arg);
 		} else if(FLAGS.contains(arg)) {
 			flagsGiven.insert(FLAGS.at(arg));
-		}
-	}
-
-	void initializeParameters(int const argc, char const *const * const argv) {
-		for(int i {1}; i < argc; i++) {
-			handleNextArg(argv[i]);
+		} else {
+			std::cout << "Unknown console parameter provided: " << arg << std::endl;
 		}
 	}
 
@@ -52,20 +56,24 @@ namespace argument_parser {
 		std::string into;
 		while(getline(fileStream, into))
     	{
-	    	ltrim(into);
+	    	ltrim(into, " \t");
 			if(into.at(0) == '#') continue;
-			std::cout << into << std::endl;
-			// TODO: Implement
+			for(auto s : split(into, " \t")) {
+				handleNextArg(s);
+			}
     	}
    		fileStream.close();
 	}
 
-	bool isFlagSet(std::string const key) {return flagsGiven.contains(FLAGS.at(key));}
-
-	// Returns the value associated with the console parameter, or an empty string if absent
-	std::string getParameter(std::string const key) {
-		Byte b {PARAMETERS.at(key)};
-		if(parametersGiven.contains(b)) return parametersGiven.at(b);
-		return std::string();
+	void initializeParameters(std::vector<std::string> argv) {
+		for(int i {1}; i < argv.size(); i++) {
+			handleNextArg(argv[i]);
+		}
+		std::string configFilePath = getParameter("-o");
+		if(configFilePath.empty()) {
+			std::cout << "No config file provided" << std::endl;
+			return;
+		}
+		fromFile(configFilePath);
 	}
 }
